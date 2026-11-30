@@ -4,7 +4,13 @@ Extension trình duyệt (Chrome/Edge, Manifest V3) xuất đề LeetCode ra **P
 
 Hoàn hảo khi bạn muốn **giải bài bằng tay trên giấy**: một phần đọc đề, một phần viết approach + code tay.
 
-![Demo](docs/demo-placeholder.png)
+| Nút bấm trên LeetCode | PDF in ra — trang đề |
+|---|---|
+| ![Nút Export to PDF trên LeetCode](docs/demo-button.png) | ![Trang đề PDF](docs/demo-page1.png) |
+
+| PDF in ra — approach + complexity | PDF in ra — khung code để viết tay |
+|---|---|
+| ![Trang solution: approach](docs/demo-page2.png) | ![Trang solution: code](docs/demo-page3.png) |
 
 ---
 
