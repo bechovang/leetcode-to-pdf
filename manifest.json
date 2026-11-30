@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "LeetCode to PDF",
+  "version": "1.0.0",
+  "description": "Xuất đề LeetCode ra PDF đẹp để in: trang đề + trang trống viết solution.",
+  "permissions": [],
+  "content_scripts": [
+    {
+      "matches": ["https://leetcode.com/problems/*", "https://leetcode.cn/problems/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

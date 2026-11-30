@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<!-- Trang test: render preview print page bằng dữ liệu mẫu, không cần LeetCode.
+     ?long=1 dùng đề dài để test tràn trang -->
+<html>
+<head><meta charset="utf-8"><title>Preview test</title></head>
+<body style="margin:0;background:#eee">
+<iframe id="pv" style="width:210mm;border:none;background:#fff"></iframe>
+<script src="../content.js"></script>
+<script>
+  const long = new URLSearchParams(location.search).has('long');
+  const sample = long ? {
+    title: '679. 24 Game',
+    difficulty: 'Hard',
+    tags: ['Array', 'Math', 'Backtracking', 'Dynamic Programming'],
+    url: '',
+    html: `
+      <p>You are given an integer array <code>cards</code> where <code>cards[i]</code> is the value of the <code>i<sup>th</sup></code> card. You need to arrange the cards in a row so the value is <code>100000</code>. You should pick two numbers from the row and apply one of four operations, repeating until one number remains.</p>
+      <p><strong>Example 1:</strong></p>
+      <pre><strong>Input:</strong> cards = [4,1,8,7]
+<strong>Output:</strong> true
+<strong>Explanation:</strong> (8-4) * (7-1) = 8 * 6 = 48. Wait, the correct one is (8-4)*(7-1) = 24.</pre>
+      <p><strong>Example 2:</strong></p>
+      <pre><strong>Input:</strong> cards = [1,2,1,2]
+<strong>Output:</strong> false</pre>
+      <p><strong>Example 3:</strong></p>
+      <pre><strong>Input:</strong> cards = [3,3,8,8]
+<strong>Output:</strong> true
+<strong>Explanation:</strong> 8 / (3 - 8 / 3) = 24.</pre>
+      <p><strong>Constraints:</strong></p>
+      <ul>
+        <li><code>cards.length == 4</code></li>
+        <li><code>1 &lt;= cards[i] &lt;= 1000</code></li>
+      </ul>
+      <p>Follow-up: có thể giải bằng backtracking với floating point tolerance không? Liệt kê đầy đủ các trường hợp chia cho số thực và độ chính xác epsilon cần dùng khi so sánh kết quả với 24.</p>`
+  } : {
+    title: '1. Two Sum',
+    difficulty: 'Easy',
+    tags: ['Array', 'Hash Table'],
+    url: '',
+    html: `
+      <p>Given an array of integers <code>nums</code> and an integer <code>target</code>, return <em>indices of the two numbers such that they add up to <code>target</code></em>.</p>
+      <p>You may assume that each input would have <strong>exactly one solution</strong>, and you may not use the <em>same</em> element twice.</p>
+      <p>You can return the answer in any order.</p>
+      <p><strong>Example 1:</strong></p>
+      <pre><strong>Input:</strong> nums = [2,7,11,15], target = 9
+<strong>Output:</strong> [0,1]
+<strong>Explanation:</strong> nums[0] + nums[1] == 9, so we return [0, 1].</pre>
+      <p><strong>Constraints:</strong></p>
+      <ul>
+        <li><code>2 &lt;= nums.length &lt;= 10<sup>4</sup></code></li>
+        <li><code>-10<sup>9</sup> &lt;= target &lt;= 10<sup>9</sup></code></li>
+        <li>Only one valid answer exists.</li>
+      </ul>`
+  };
+  const html = window.__lcToPdf.buildPrintHtml(sample);
+  const f = document.getElementById('pv');
+  f.onload = () => { f.style.height = f.contentDocument.body.scrollHeight + 'px'; };
+  f.contentWindow.document.open();
+  f.contentWindow.document.write(html);
+  f.contentWindow.document.close();
+  setTimeout(() => { f.style.height = f.contentDocument.body.scrollHeight + 'px'; }, 200);
+</script>
+</body>
+</html>
